@@ -1,4 +1,4 @@
-{ nixos-hardware, pkgs, ... }:
+{ nixos-hardware, pkgs, lib, ... }:
 {
   imports = [
     ./disk-config.nix
@@ -9,14 +9,15 @@
 
   boot.zswap.enable = true;
 
-  boot.plymouth.enable = true;
-
   services.fwupd.enable = true;
 
   boot.loader.systemd-boot = {
     consoleMode = "5";
     editor = false;
   };
+  boot.loader.timeout = lib.mkForce 0;
+
+  boot.initrd.kernelModules = [ "xe" ];
 
   services.scx-loader = {
     enable = true;

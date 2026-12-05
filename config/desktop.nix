@@ -2,6 +2,16 @@
 {
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
+  boot = {
+    plymouth.enable = true;
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "rd.udev.log_level=3"
+      "rd.systemd.show_status=auto"
+    ];
+  };
+
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 

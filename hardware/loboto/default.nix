@@ -11,6 +11,10 @@
   hardware.sensor.iio.enable = false;
 
   services.k3s = {
+    # Temporarily agent-mode only, until bacon decomission
+    role = "agent";
+    disable = lib.mkForce [];
+
     serverAddr = "https://elka:6443";
     nodeTaint = [
       "llm=true:NoSchedule"

@@ -54,6 +54,10 @@
         system = "x86_64-linux";
         modules = [ ./archetypes/server.nix ];
       };
+      loboto = {
+        system = "x86_64-linux";
+        modules = [ ./archetypes/server.nix ];
+      };
     };
 
     systemDef = hostName: attrs: nixpkgs.lib.nixosSystem {

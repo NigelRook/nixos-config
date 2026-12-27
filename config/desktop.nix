@@ -59,6 +59,8 @@
 
   programs.chromium.enable = true;
 
+  programs.zoom-us.enable = true;
+
   environment.systemPackages = with pkgs; [
     (vivaldi.override {
       commandLineArgs = [

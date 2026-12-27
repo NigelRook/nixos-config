@@ -14,6 +14,9 @@
     pv-migrate
     k9s
     argocd
+    gcc
+    go
+    gopls
   ];
   virtualisation.libvirtd = {
     enable = true;

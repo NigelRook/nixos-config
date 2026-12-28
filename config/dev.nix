@@ -17,6 +17,9 @@
     gcc
     go
     gopls
+    pi-coding-agent
+    nodejs_24
+    python3
   ];
   virtualisation.libvirtd = {
     enable = true;

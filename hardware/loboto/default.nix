@@ -10,6 +10,11 @@
   services.fprintd.enable = false;
   hardware.sensor.iio.enable = false;
 
+  boot.extraModprobeConfig = ''
+    options ttm pages_limit=6291456
+    options ttm page_pool_size=6291456
+  '';
+
   services.k3s = {
     # Temporarily agent-mode only, until bacon decomission
     role = "agent";
@@ -19,8 +24,5 @@
     nodeTaint = [
       "llm=true:NoSchedule"
     ];
-    extraKubeletConfig = {
-      systemReserved.memory = "18Gi";
-    };
   };
 }

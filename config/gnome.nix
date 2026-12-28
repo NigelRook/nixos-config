@@ -7,7 +7,7 @@
   environment.systemPackages = (with pkgs; [
     gnome-tweaks
     dconf-editor
-    ptyxis
+    ghostty
     blanket
   ]) ++ (with pkgs.gnomeExtensions; [
     hibernate-status-button

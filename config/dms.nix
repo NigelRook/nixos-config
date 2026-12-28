@@ -36,7 +36,8 @@
     adwaita-icon-theme
     dconf-editor
     nautilus
-    ptyxis
+    ghostty
+    wl-clipboard
     blanket
   ];
 }

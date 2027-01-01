@@ -130,6 +130,8 @@
     cifs-utils
   ];
 
+  documentation.doc.enable = lib.mkDefault false;
+
   programs.starship.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.

@@ -20,6 +20,8 @@
     pi-coding-agent
     nodejs_24
     python3
+    bubblewrap
+    socat
   ];
   virtualisation.libvirtd = {
     enable = true;

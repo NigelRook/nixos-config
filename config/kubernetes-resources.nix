@@ -94,6 +94,11 @@
     key = "";
   };
 
+  sops.secrets.searxng = {
+    sopsFile = ../secrets/k8s/searxng-secrets.yaml;
+    key = "";
+  };
+
   services.k3s = {
     manifests = {
       cert-manager-namespace.content = {
@@ -221,6 +226,15 @@
         };
       };
       nextcloud-secrets.source = config.sops.secrets.nextcloud.path;
+
+      searxng-namespace.content = {
+        apiVersion = "v1";
+        kind = "Namespace";
+        metadata = {
+          name = "searxng";
+        };
+      };
+      searxng-secrets.source = config.sops.secrets.searxng.path;
     };
 
     # Enable for bootstrapping. Can be disabled after argocd starts
